@@ -432,3 +432,28 @@
   max-width: 70%;
 }
 
+
+/* ---------- 9. 朋友圈头像：字母兜底垫在图片下面 ---------- */
+.friends-card-avatar,
+.friends-site-avatar {
+  position: relative;
+}
+.friends-card-avatar .friends-avatar-fallback,
+.friends-site-avatar .friends-avatar-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1;
+}
+.friends-card-avatar img,
+.friends-site-avatar img {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+}
+

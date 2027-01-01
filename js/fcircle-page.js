@@ -12,12 +12,7 @@
   }
 
   function fallbackAvatar(el) {
-    var name = el.getAttribute('data-name') || '?';
     el.style.display = 'none';
-    var span = document.createElement('span');
-    span.className = 'friends-avatar-fallback';
-    span.textContent = name.slice(0, 1);
-    el.parentNode.appendChild(span);
   }
 
   function renderStats() {
@@ -68,7 +63,7 @@
         var date = it[state.sort] || it.created || it.updated || '';
         return (
           '<a class="friends-card" href="' + esc(it.link) + '" target="_blank" rel="noopener">' +
-          '<span class="friends-card-avatar">' +
+          '<span class="friends-card-avatar">' + '<span class="friends-avatar-fallback">' + esc((it.author||'?').slice(0,1)) + '</span>' +
           '<img src="' + esc(it.avatar) + '" alt="' + esc(it.author) + '" loading="lazy" referrerpolicy="no-referrer" data-name="' + esc(it.author) + '" onerror="window.__friendAvatarFail(this)">' +
           '</span>' +
           '<span class="friends-card-body">' +
@@ -106,7 +101,7 @@
         var last = it.last_post ? '最近 ' + esc(it.last_post) : it.error ? '读取失败' : '暂无文章';
         return (
           '<a class="friends-site-card" href="' + esc(it.link) + '" target="_blank" rel="noopener">' +
-          '<span class="friends-site-avatar">' +
+          '<span class="friends-site-avatar">' + '<span class="friends-avatar-fallback">' + esc((it.name||'?').slice(0,1)) + '</span>' +
           '<img src="' + esc(it.avatar) + '" alt="' + esc(it.name) + '" loading="lazy" referrerpolicy="no-referrer" data-name="' + esc(it.name) + '" onerror="window.__friendAvatarFail(this)">' +
           '</span>' +
           '<span class="friends-site-body">' +
