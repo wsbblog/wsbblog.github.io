@@ -83,15 +83,6 @@
   </url>
   
   <url>
-    <loc>https://wsbblog.cn/pluginsSrc/anzhiyu-blog-static/json/music.json</loc>
-    
-    <lastmod>2027-01-01</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://wsbblog.cn/pluginsSrc/anzhiyu-blog-static/json/npm-owo-twikoo.json</loc>
     
     <lastmod>2027-01-01</lastmod>
@@ -102,6 +93,15 @@
   
   <url>
     <loc>https://wsbblog.cn/pluginsSrc/anzhiyu-blog-static/json/twikoo.json</loc>
+    
+    <lastmod>2027-01-01</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://wsbblog.cn/pluginsSrc/anzhiyu-blog-static/json/music.json</loc>
     
     <lastmod>2027-01-01</lastmod>
     
@@ -128,7 +128,7 @@
   </url>
   
   <url>
-    <loc>https://wsbblog.cn/posts/year2023/</loc>
+    <loc>https://wsbblog.cn/posts/year2022/</loc>
     
     <lastmod>2027-01-01</lastmod>
     
@@ -137,7 +137,7 @@
   </url>
   
   <url>
-    <loc>https://wsbblog.cn/posts/year2022/</loc>
+    <loc>https://wsbblog.cn/posts/year2023/</loc>
     
     <lastmod>2027-01-01</lastmod>
     
@@ -155,7 +155,7 @@
   </url>
   
   <url>
-    <loc>https://wsbblog.cn/categories/</loc>
+    <loc>https://wsbblog.cn/about/</loc>
     
     <lastmod>2027-01-01</lastmod>
     
@@ -164,7 +164,7 @@
   </url>
   
   <url>
-    <loc>https://wsbblog.cn/about/</loc>
+    <loc>https://wsbblog.cn/categories/</loc>
     
     <lastmod>2027-01-01</lastmod>
     
