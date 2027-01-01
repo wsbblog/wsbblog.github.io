@@ -398,18 +398,19 @@
 #article-container .reward_card:hover .reward_avatar {
   transform: scale(1.06) rotate(-4deg);
 }
-
-
 /* ---------- 7. 友链一行四个，卡片标题不再被截断得太狠 ---------- */
 @media screen and (min-width: 768px) {
-  #article-container .flink-list > .flink-list-item {
+  #article-container .anzhiyu-flink-list .flink-list-item,
+  #article-container .flink-list .flink-list-item {
     width: calc(25% - 12px);
     height: 96px;
   }
-  #article-container .flink-list > .flink-list-item .flink-item-name {
+  #article-container .anzhiyu-flink-list .flink-list-item .flink-item-name,
+  #article-container .flink-list .flink-list-item .flink-item-name {
     font-size: 1rem;
   }
-  #article-container .flink-list > .flink-list-item .flink-item-desc {
+  #article-container .anzhiyu-flink-list .flink-list-item .flink-item-desc,
+  #article-container .flink-list .flink-list-item .flink-item-desc {
     white-space: normal;
     display: -webkit-box;
     -webkit-line-clamp: 2;
@@ -418,11 +419,11 @@
   }
 }
 @media screen and (max-width: 767px) {
-  #article-container .flink-list > .flink-list-item {
+  #article-container .anzhiyu-flink-list .flink-list-item,
+  #article-container .flink-list .flink-list-item {
     width: calc(50% - 12px);
   }
 }
-
 
 /* ---------- 8. 关于页：去掉座右铭卡后，特长卡独占一整行 ---------- */
 .author-content-item.buff.single {
