@@ -473,3 +473,17 @@
   object-position: top center;
 }
 
+
+/* ---------- 11. 关于页调停者插画：小蝴蝶图（圆角 + 阴影，融进卡片） ---------- */
+.author-content-item.personalities .image {
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+
+/* ---------- 12. 朋友圈：非当前 tab 的列表必须隐藏（display:grid 会覆盖 hidden 属性） ---------- */
+.friends-posts[hidden],
+.friends-sites[hidden] {
+  display: none !important;
+}
+
