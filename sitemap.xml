@@ -110,6 +110,15 @@
   </url>
   
   <url>
+    <loc>https://wsbblog.cn/pluginsSrc/anzhiyu-theme-static/twikoo/twikoo.json</loc>
+    
+    <lastmod>1985-10-26</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://wsbblog.cn/pluginsSrc/anzhiyu-blog-static/json/music.json</loc>
     
     <lastmod>1985-10-26</lastmod>
@@ -129,15 +138,6 @@
   
   <url>
     <loc>https://wsbblog.cn/pluginsSrc/anzhiyu-blog-static/json/twikoo.json</loc>
-    
-    <lastmod>1985-10-26</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://wsbblog.cn/pluginsSrc/anzhiyu-theme-static/twikoo/twikoo.json</loc>
     
     <lastmod>1985-10-26</lastmod>
     

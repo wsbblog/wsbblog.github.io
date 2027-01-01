@@ -10,10 +10,10 @@ https://wsbblog.cn/posts/year2022/
 https://wsbblog.cn/posts/shanghai/
 https://wsbblog.cn/pluginsSrc/twikoo/docker-compose.json
 https://wsbblog.cn/pluginsSrc/anzhiyu-blog-static/manifest.json
+https://wsbblog.cn/pluginsSrc/anzhiyu-theme-static/twikoo/twikoo.json
 https://wsbblog.cn/pluginsSrc/anzhiyu-blog-static/json/music.json
 https://wsbblog.cn/pluginsSrc/anzhiyu-blog-static/json/npm-owo-twikoo.json
 https://wsbblog.cn/pluginsSrc/anzhiyu-blog-static/json/twikoo.json
-https://wsbblog.cn/pluginsSrc/anzhiyu-theme-static/twikoo/twikoo.json
 https://wsbblog.cn/pluginsSrc/hexo-anzhiyu-music/assets/html
 https://wsbblog.cn/pluginsSrc/butterfly-extsrc/sharejs/bower.json
 https://wsbblog.cn/

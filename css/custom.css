@@ -22,6 +22,232 @@
   border-radius: 12px;
 }
 
+/* ---------- 1. 顶部标题、导航提亮（夕阳图背景上不再发灰） ---------- */
+#page-header #site-title {
+  color: #fff !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7), 0 4px 20px rgba(0, 0, 0, 0.6), 0 0 44px rgba(255, 255, 255, 0.22);
+}
+#page-header #site-subtitle {
+  color: rgba(255, 255, 255, 0.96) !important;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
+}
+
+/* 次要文字（日期、描述、分类等）提亮一档 */
+[data-theme="dark"] {
+  --anzhiyu-secondtext: #b6bac8;
+}
+[data-theme="light"] {
+  --anzhiyu-secondtext: rgba(48, 48, 55, 0.88);
+}
+
+/* ---------- 2. 个人信息卡改成亚克力（磨砂玻璃） ---------- */
+#aside-content > .card-widget.card-info {
+  background: rgba(255, 255, 255, 0.55) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  box-shadow: 0 10px 34px rgba(31, 45, 61, 0.12) !important;
+  overflow: hidden;
+}
+#aside-content > .card-widget.card-info::before {
+  display: none !important;
+}
+#aside-content > .card-widget.card-info .author-info__name,
+#aside-content > .card-widget.card-info .author-info__desc,
+#aside-content > .card-widget.card-info .author-info__description {
+  color: var(--anzhiyu-fontcolor) !important;
+}
+#aside-content > .card-widget.card-info #author-info__sayhi {
+  color: var(--anzhiyu-fontcolor) !important;
+  background: rgba(0, 0, 0, 0.06) !important;
+}
+#aside-content > .card-widget.card-info .card-info-social-icons .social-icon i {
+  background: rgba(0, 0, 0, 0.07) !important;
+  color: var(--anzhiyu-fontcolor) !important;
+}
+[data-theme="dark"] #aside-content > .card-widget.card-info {
+  background: rgba(255, 255, 255, 0.075) !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.4) !important;
+}
+[data-theme="dark"] #aside-content > .card-widget.card-info .author-info__name,
+[data-theme="dark"] #aside-content > .card-widget.card-info .author-info__desc,
+[data-theme="dark"] #aside-content > .card-widget.card-info .author-info__description {
+  color: var(--anzhiyu-white) !important;
+}
+[data-theme="dark"] #aside-content > .card-widget.card-info #author-info__sayhi {
+  color: var(--anzhiyu-white) !important;
+  background: rgba(255, 255, 255, 0.14) !important;
+}
+[data-theme="dark"] #aside-content > .card-widget.card-info .card-info-social-icons .social-icon i {
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: var(--anzhiyu-white) !important;
+}
+
+/* ---------- 3. 「随便逛逛」区域补一点内容，不再空 ---------- */
+#random-banner::after {
+  content: "随便逛逛 →";
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+  z-index: 2;
+  padding: 6px 14px;
+  font-size: 13px;
+  line-height: 1;
+  border-radius: 999px;
+  color: var(--anzhiyu-fontcolor);
+  background: var(--anzhiyu-card-bg);
+  border: var(--style-border-always);
+  box-shadow: var(--anzhiyu-shadow-border);
+  transition: 0.3s;
+  pointer-events: none;
+}
+#random-banner:hover::after {
+  opacity: 0;
+}
+#random-banner #skills-tags-group-all .tags-group-wrapper {
+  margin-top: 5.4rem;
+}
+
+/* ---------- 4. 侧栏二维码卡（正面站点二维码，悬浮淡入夕阳图） ---------- */
+#aside-content .card-widget#card-wechat {
+  height: 150px;
+  background: var(--anzhiyu-card-bg);
+  position: relative;
+  overflow: hidden;
+}
+[data-theme="dark"] #aside-content .card-widget#card-wechat {
+  background: #121121;
+}
+#flip-wrapper {
+  width: 100%;
+  height: 150px;
+  position: relative;
+}
+/* 关掉原来的 3D 翻转，改成两层叠放的淡入淡出，避免正反面文字/图片互相透出 */
+#aside-content .card-widget#card-wechat #flip-content,
+#flip-wrapper:hover #aside-content .card-widget#card-wechat #flip-content {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform: none !important;
+  transform-style: flat;
+  transition: none;
+}
+#aside-content .card-widget#card-wechat .face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: none !important;
+  backface-visibility: visible;
+  transition: opacity 0.35s ease;
+  background-size: 100%;
+}
+#aside-content .card-widget#card-wechat .qr-face {
+  z-index: 2;
+  opacity: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 0 14px;
+  background: var(--anzhiyu-card-bg);
+  box-sizing: border-box;
+}
+#aside-content .card-widget#card-wechat .back.face {
+  z-index: 1;
+  opacity: 0;
+}
+#flip-wrapper:hover #aside-content .card-widget#card-wechat .qr-face {
+  opacity: 0;
+}
+#flip-wrapper:hover #aside-content .card-widget#card-wechat .back.face {
+  opacity: 1;
+}
+#aside-content .card-widget#card-wechat #site-qrcode {
+  width: 108px;
+  height: 108px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  flex: 0 0 auto;
+}
+#aside-content .card-widget#card-wechat #site-qrcode img,
+#aside-content .card-widget#card-wechat #site-qrcode canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+#aside-content .card-widget#card-wechat .qr-meta {
+  text-align: left;
+  color: var(--anzhiyu-fontcolor);
+}
+#aside-content .card-widget#card-wechat .qr-title {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+#aside-content .card-widget#card-wechat .qr-sub {
+  font-size: 12px;
+  color: var(--anzhiyu-secondtext);
+}
+#aside-content .card-widget#card-wechat .back-tip {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 10px;
+  font-size: 13px;
+  color: #fff;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.55));
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+}
+#aside-content .card-widget#card-wechat #site-qrcode {
+  width: 108px;
+  height: 108px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  flex: 0 0 auto;
+}
+#aside-content .card-widget#card-wechat #site-qrcode img,
+#aside-content .card-widget#card-wechat #site-qrcode canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+#aside-content .card-widget#card-wechat .qr-meta {
+  text-align: left;
+  color: var(--anzhiyu-fontcolor);
+}
+#aside-content .card-widget#card-wechat .qr-title {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+#aside-content .card-widget#card-wechat .qr-sub {
+  font-size: 12px;
+  color: var(--anzhiyu-secondtext);
+}
+#aside-content .card-widget#card-wechat .back-tip {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 10px;
+  font-size: 13px;
+  color: #fff;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.55));
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+}
+
 /* 修复加载遮罩不消失 */
 #loading-box .loading-bg,
 #loading-box.loaded .loading-bg {
