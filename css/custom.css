@@ -259,3 +259,176 @@
   z-index: -1000 !important;
   pointer-events: none !important;
 }
+
+/* ---------- 5. 朋友圈页面（自建渲染） ---------- */
+#friends-zone { margin-top: .4rem; }
+.friends-stat {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.friends-stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 14px 8px;
+  border-radius: 12px;
+  background: var(--anzhiyu-card-bg);
+  border: var(--style-border-always);
+  box-shadow: var(--anzhiyu-shadow-border);
+}
+.friends-stat-num { font-size: 1.5rem; font-weight: 700; color: var(--anzhiyu-fontcolor); line-height: 1.2; }
+.friends-stat-label { font-size: .76rem; color: var(--anzhiyu-secondtext); }
+.friends-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.friends-tabs { display: flex; gap: 8px; }
+.friends-tab, .friends-sort-btn {
+  padding: 7px 14px;
+  font-size: .86rem;
+  border-radius: 999px;
+  cursor: pointer;
+  color: var(--anzhiyu-fontcolor);
+  background: var(--anzhiyu-card-bg);
+  border: var(--style-border-always);
+  transition: .25s;
+}
+.friends-tab.is-active, .friends-sort-btn.is-active {
+  color: #fff;
+  background: var(--anzhiyu-main);
+  border-color: transparent;
+}
+.friends-tools { display: flex; align-items: center; gap: 10px; }
+.friends-sort { display: flex; gap: 6px; }
+.friends-search {
+  width: 180px;
+  padding: 7px 14px;
+  font-size: .84rem;
+  border-radius: 999px;
+  color: var(--anzhiyu-fontcolor);
+  background: var(--anzhiyu-card-bg);
+  border: var(--style-border-always);
+  outline: none;
+}
+.friends-search::placeholder { color: var(--anzhiyu-secondtext); }
+.friends-posts, .friends-sites {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.friends-card, .friends-site-card {
+  display: flex;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--anzhiyu-card-bg);
+  border: var(--style-border-always);
+  box-shadow: var(--anzhiyu-shadow-border);
+  text-decoration: none !important;
+  transition: .25s;
+  min-width: 0;
+}
+.friends-card:hover, .friends-site-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--anzhiyu-shadow-black);
+  border-color: var(--anzhiyu-main);
+}
+.friends-card-avatar, .friends-site-avatar {
+  width: 42px; height: 42px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--anzhiyu-main);
+  display: flex; align-items: center; justify-content: center;
+}
+.friends-card-avatar img, .friends-site-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.friends-avatar-fallback { color: #fff; font-weight: 700; font-size: 1rem; }
+.friends-card-body, .friends-site-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
+.friends-card-title {
+  font-size: .92rem; font-weight: 700; color: var(--anzhiyu-fontcolor);
+  line-height: 1.4;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.friends-card-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: .76rem; color: var(--anzhiyu-secondtext); }
+.friends-card-site { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.friends-card-date { flex: 0 0 auto; }
+.friends-site-name { font-size: .92rem; font-weight: 700; color: var(--anzhiyu-fontcolor); display: flex; align-items: center; gap: 6px; }
+.friends-site-desc { font-size: .78rem; color: var(--anzhiyu-secondtext); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.friends-site-date { font-size: .74rem; color: var(--anzhiyu-secondtext); }
+.friends-badge {
+  font-size: .68rem; font-weight: 400; padding: 1px 7px; border-radius: 999px;
+  color: var(--anzhiyu-secondtext); background: rgba(153,153,153,.14);
+}
+.friends-badge.is-active { color: #2ac06d; background: rgba(42,192,109,.14); }
+.friends-empty { text-align: center; padding: 26px 0; color: var(--anzhiyu-secondtext); font-size: .86rem; }
+@media screen and (max-width: 768px) {
+  .friends-stat { grid-template-columns: repeat(2, 1fr); }
+  .friends-posts, .friends-sites { grid-template-columns: 1fr; }
+  .friends-tools { width: 100%; }
+  .friends-search { flex: 1; width: auto; }
+}
+
+/* 标题压在首页滤镜之上，避免被头部遮罩压暗 */
+#page-header #site-info { position: absolute; z-index: 3; }
+#page-header #site-title, #page-header #site-subtitle { position: relative; z-index: 3; }
+
+/* ---------- 6. 打赏页头像统一为本地渐变头像（不再依赖 QQ 外链） ---------- */
+#article-container .reward_avatar {
+  background: linear-gradient(135deg, #425aef 0%, #7c9cff 60%, #b48cf2 100%) !important;
+  color: #fff !important;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 12px rgba(66, 90, 239, 0.28), inset 0 0 0 2px rgba(255, 255, 255, 0.35);
+  transition: transform 0.3s ease;
+}
+#article-container .reward_card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+#article-container .reward_card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--anzhiyu-shadow-black);
+}
+#article-container .reward_card:hover .reward_avatar {
+  transform: scale(1.06) rotate(-4deg);
+}
+
+
+/* ---------- 7. 友链一行四个，卡片标题不再被截断得太狠 ---------- */
+@media screen and (min-width: 768px) {
+  #article-container .flink-list > .flink-list-item {
+    width: calc(25% - 12px);
+    height: 96px;
+  }
+  #article-container .flink-list > .flink-list-item .flink-item-name {
+    font-size: 1rem;
+  }
+  #article-container .flink-list > .flink-list-item .flink-item-desc {
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+@media screen and (max-width: 767px) {
+  #article-container .flink-list > .flink-list-item {
+    width: calc(50% - 12px);
+  }
+}
+
+
+/* ---------- 8. 关于页：去掉座右铭卡后，特长卡独占一整行 ---------- */
+.author-content-item.buff.single {
+  width: 100% !important;
+}
+.author-content-item.buff.single .card-content {
+  max-width: 70%;
+}
+
