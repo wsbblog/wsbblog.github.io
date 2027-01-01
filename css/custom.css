@@ -458,3 +458,18 @@
   background: transparent;
 }
 
+
+/* ---------- 10. 关于页影视卡：只有一个条目时让小海报铺满整张卡 ---------- */
+.author-content-item.comic-content .comic-box .comic-item:only-child {
+  width: 100%;
+}
+.author-content-item.comic-content .comic-box .comic-item:only-child .comic-item-cover {
+  left: 0;
+  width: 100%;
+}
+.author-content-item.comic-content .comic-box .comic-item:only-child .comic-item-cover img {
+  width: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
