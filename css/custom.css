@@ -1,0 +1,35 @@
+/* wsb 自定义样式：内页头图统一使用夕阳背景，保证内页不再是空白黑块 */
+#page-header.not-home-page,
+#page-header.not-top-img {
+  background: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.45)),
+    url(/images/zhuye.webp) center center / cover no-repeat !important;
+}
+
+#page-header.not-home-page #page-site-info,
+#page-header.not-top-img #page-site-info {
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+}
+
+/* 关于页顶部保持头像卡的呼吸感 */
+#page-header.not-home-page .author-info-avatar,
+#page-header.not-top-img .author-info-avatar {
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* 文章目录、卡片在深色下更柔和的描边 */
+.card-widget,
+.recent-post-item {
+  border-radius: 12px;
+}
+
+/* 修复加载遮罩不消失 */
+#loading-box .loading-bg,
+#loading-box.loaded .loading-bg {
+  animation: none !important;
+}
+#loading-box.loaded .loading-bg {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  z-index: -1000 !important;
+  pointer-events: none !important;
+}

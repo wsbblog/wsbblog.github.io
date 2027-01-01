@@ -1,0 +1,11 @@
+{
+  "name": "anzhiyu-theme-static",
+  "version": "1.1.9",
+  "description": "anzhiyu主题静态文件",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "安知鱼",
+  "license": "ISC"
+}
