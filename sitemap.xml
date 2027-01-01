@@ -110,24 +110,6 @@
   </url>
   
   <url>
-    <loc>https://wsbblog.cn/pluginsSrc/anzhiyu-theme-static/twikoo/twikoo.json</loc>
-    
-    <lastmod>1985-10-26</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://wsbblog.cn/pluginsSrc/anzhiyu-blog-static/json/music.json</loc>
-    
-    <lastmod>1985-10-26</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://wsbblog.cn/pluginsSrc/anzhiyu-blog-static/json/npm-owo-twikoo.json</loc>
     
     <lastmod>1985-10-26</lastmod>
@@ -146,7 +128,16 @@
   </url>
   
   <url>
-    <loc>https://wsbblog.cn/pluginsSrc/hexo-anzhiyu-music/assets/html</loc>
+    <loc>https://wsbblog.cn/pluginsSrc/anzhiyu-blog-static/json/music.json</loc>
+    
+    <lastmod>1985-10-26</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://wsbblog.cn/pluginsSrc/anzhiyu-theme-static/twikoo/twikoo.json</loc>
     
     <lastmod>1985-10-26</lastmod>
     
@@ -156,6 +147,15 @@
   
   <url>
     <loc>https://wsbblog.cn/pluginsSrc/butterfly-extsrc/sharejs/bower.json</loc>
+    
+    <lastmod>1985-10-26</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://wsbblog.cn/pluginsSrc/hexo-anzhiyu-music/assets/html</loc>
     
     <lastmod>1985-10-26</lastmod>
     

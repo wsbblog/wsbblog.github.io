@@ -30,32 +30,4 @@
   }, 4500);
 })();
 
-/* 侧栏二维码卡片：用本地 qrcode 库把站点地址画成二维码 */
-(function () {
-  function renderSiteQr() {
-    var holder = document.getElementById('site-qrcode');
-    if (!holder || holder.getAttribute('data-done') === '1') return false;
-    if (typeof window.QRCode === 'undefined') return false;
-    var url = holder.getAttribute('data-url') || location.origin;
-    holder.innerHTML = '';
-    new window.QRCode(holder, {
-      text: url,
-      width: 108,
-      height: 108,
-      colorDark: '#000000',
-      colorLight: '#ffffff',
-      correctLevel: window.QRCode.CorrectLevel ? window.QRCode.CorrectLevel.M : 1,
-    });
-    holder.setAttribute('data-done', '1');
-    return true;
-  }
-
-  function tryRender(times) {
-    if (renderSiteQr()) return;
-    if (times > 0) setTimeout(function () { tryRender(times - 1); }, 400);
-  }
-
-  if (document.readyState === 'complete') tryRender(10);
-  else window.addEventListener('load', function () { tryRender(10); });
-  document.addEventListener('pjax:complete', function () { tryRender(10); });
-})();
+/* 侧栏二维码卡片使用构建期生成的静态图片，无需前端绘制 */
