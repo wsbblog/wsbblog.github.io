@@ -1,7 +1,7 @@
 https://wsbblog.cn/fcircle/friends.json
-https://wsbblog.cn/privacy/
 https://wsbblog.cn/reward/
 https://wsbblog.cn/tags/
+https://wsbblog.cn/privacy/
 https://wsbblog.cn/pluginsSrc/twikoo/docker-compose.json
 https://wsbblog.cn/pluginsSrc/hexo-anzhiyu-music/assets/html
 https://wsbblog.cn/pluginsSrc/butterfly-extsrc/sharejs/bower.json
