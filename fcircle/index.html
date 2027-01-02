@@ -60,7 +60,7 @@
   isHome: false,
   isHighlightShrink: false,
   isToc: false,
-  postUpdate: '2027-01-02 03:22:27',
+  postUpdate: '2027-01-02 03:45:05',
   postMainColor: '',
 }</script><noscript><style type="text/css">
   #nav {
@@ -245,7 +245,6 @@ queueMicrotask(() => {
   const days = (now1 - grt) / 1000 / 60 / 60 / 24;
   const dnum = Math.floor(days);
   const ascll = [
-    `欢迎使用安知鱼!`,
     `生活明朗, 万物可爱`,
     `
         
@@ -267,13 +266,12 @@ queueMicrotask(() => {
   setTimeout(
     Log.bind(
       console,
-      `\n%c${ascll[0]} %c ${ascll[1]} %c ${ascll[2]} %c${ascll[3]}%c ${ascll[4]}%c ${ascll[5]}\n\n%c ${ascll[6]}\n`,
+      `\n%c${ascll[0]} %c${ascll[1]}%c ${ascll[2]}%c ${ascll[3]}%c ${ascll[4]}\n\n%c ${ascll[5]}\n`,
       "color:#425AEF",
       "",
       "color:#425AEF",
       "color:#425AEF",
       "",
-      "color:#425AEF",
       ""
     )
   );
