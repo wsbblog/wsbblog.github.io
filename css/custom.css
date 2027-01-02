@@ -1,3 +1,26 @@
+/* ---------- 0. 站点标题圆体（Baloo 2，本地自托管，只覆盖拉丁字形） ---------- */
+@font-face {
+  font-family: 'Baloo 2';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('/fonts/Baloo2-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* 左上角站名 + 首页居中站名，统一用圆体 */
+#blog_name .title,
+#site-name,
+#site-title,
+#subtitle,
+.todayCard-title {
+  font-family: 'Baloo 2', 'Yuanti SC', '幼圆', YouYuan,
+    'Hiragino Maru Gothic ProN', 'PingFang SC', 'Microsoft YaHei', sans-serif !important;
+  letter-spacing: 0.5px;
+}
+
 /* wsb 自定义样式：内页头图统一使用夕阳背景，保证内页不再是空白黑块 */
 #page-header.not-home-page,
 #page-header.not-top-img {
@@ -84,29 +107,12 @@
   color: var(--anzhiyu-white) !important;
 }
 
-/* ---------- 3. 「随便逛逛」区域补一点内容，不再空 ---------- */
-#random-banner::after {
-  content: "随便逛逛 →";
-  position: absolute;
-  right: 16px;
-  bottom: 14px;
-  z-index: 2;
-  padding: 6px 14px;
-  font-size: 13px;
-  line-height: 1;
-  border-radius: 999px;
-  color: var(--anzhiyu-fontcolor);
-  background: var(--anzhiyu-card-bg);
-  border: var(--style-border-always);
-  box-shadow: var(--anzhiyu-shadow-border);
-  transition: 0.3s;
-  pointer-events: none;
-}
-#random-banner:hover::after {
-  opacity: 0;
+/* ---------- 3. 「随便逛逛」卡片：不再额外叠标签，交给主题自带的悬浮提示 ---------- */
+#random-banner .banners-title {
+  padding-bottom: 0.6rem;
 }
 #random-banner #skills-tags-group-all .tags-group-wrapper {
-  margin-top: 5.4rem;
+  margin-top: 3.4rem;
 }
 
 /* ---------- 4. 侧栏二维码卡（正面站点二维码，悬浮淡入夕阳图） ---------- */
